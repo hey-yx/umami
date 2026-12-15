@@ -239,6 +239,7 @@ export interface WebsiteSession {
   country: string;
   region: string;
   city: string;
+  ip?: string;
   referrerDomain: string;
   firstAt: Date | string;
   lastAt: Date | string;

@@ -71,6 +71,10 @@ export function SessionInfo({ data }) {
         {data?.city}
       </Info>
 
+      <Info label="IP" icon={<Network />}>
+        {data?.ip || '—'}
+      </Info>
+
       <Info
         label={t(labels.browser)}
         icon={data?.browser ? <TypeIcon type="browser" value={data.browser} /> : <AppWindow />}

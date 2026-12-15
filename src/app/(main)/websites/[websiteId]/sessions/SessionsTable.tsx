@@ -38,6 +38,9 @@ export function SessionsTable({
           </TypeIcon>
         )}
       </DataColumn>
+      <DataColumn id="ip" label="IP" width="140px">
+        {(row: any) => row.ip || '—'}
+      </DataColumn>
       <DataColumn id="browser" label={t(labels.browser)} width="140px">
         {(row: any) => (
           <TypeIcon type="browser" value={row.browser}>

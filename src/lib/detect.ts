@@ -4,6 +4,7 @@ import ipaddr from 'ipaddr.js';
 import isLocalhost from 'is-localhost-ip';
 import maxmind, { type AsnResponse, type Reader } from 'maxmind';
 import { UAParser } from 'ua-parser-js';
+import { resolveCnLocation } from '@/lib/cn-geo';
 import { getIpAddress, stripPort } from '@/lib/ip';
 import { safeDecodeURIComponent } from '@/lib/url';
 
@@ -108,6 +109,12 @@ export async function getLocation(ip: string = '', headers: Headers, skipHeaders
         };
       }
     }
+  }
+
+  // China IP lookup (Amap IP API + ip2region offline xdb)
+  const cnLocation = await resolveCnLocation(cleanIp);
+  if (cnLocation) {
+    return cnLocation;
   }
 
   // Database lookup
